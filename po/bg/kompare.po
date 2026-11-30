@@ -3,13 +3,13 @@
 #
 # Zlatko Popov <zlatkopopov@fsa-bg.org>, 2006, 2008.
 # Yasen Pramatarov <yasen@lindeas.com>, 2009.
-# SPDX-FileCopyrightText: 2023, 2024, 2025 Mincho Kondarev <mkondarev@yahoo.de>
+# SPDX-FileCopyrightText: 2023-2026 Mincho Kondarev <mkondarev@yahoo.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: kompare\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2025-11-17 11:54+0000\n"
-"PO-Revision-Date: 2025-10-05 15:30+0200\n"
+"PO-Revision-Date: 2026-11-29 12:11+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 25.07.70\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -1009,13 +1009,13 @@ msgstr "Неизвестено"
 #, kde-format
 msgctxt "@action"
 msgid "Save &All"
-msgstr "Запис на &всичко"
+msgstr "Запазване на &всичко"
 
 #: komparepart/kompare_part.cpp:179
 #, kde-format
 msgctxt "@action"
 msgid "Save &Diff..."
-msgstr "Запис на &разликите..."
+msgstr "Запазване на &разликите..."
 
 #: komparepart/kompare_part.cpp:181
 #, kde-format
@@ -1055,7 +1055,7 @@ msgstr "Настройки на Diff"
 #, kde-format
 msgctxt "@title:window"
 msgid "Save .diff"
-msgstr "Запис на .diff"
+msgstr "Запазване на .diff"
 
 #: komparepart/kompare_part.cpp:563
 #, kde-format
@@ -1119,7 +1119,7 @@ msgstr ""
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Changes?"
-msgstr "Запис на промените?"
+msgstr "Запазване на промените?"
 
 #: komparepart/kompare_part.cpp:824
 #, kde-format

@@ -42,6 +42,7 @@
                 "Name[ta]": "ஜான் ஃபயர்பாக்",
                 "Name[tr]": "John Firebaugh",
                 "Name[uk]": "John Firebaugh",
+                "Name[uz]": "John Firebaugh",
                 "Name[zh_CN]": "John Firebaugh",
                 "Name[zh_TW]": "John Firebaugh"
             },
@@ -86,6 +87,7 @@
                 "Name[ta]": "ஓட்டோ புருகமான்",
                 "Name[tr]": "Otto Bruggeman",
                 "Name[uk]": "Otto Bruggeman",
+                "Name[uz]": "Otto Bruggeman",
                 "Name[zh_CN]": "Otto Bruggeman",
                 "Name[zh_TW]": "Otto Bruggeman"
             },
@@ -130,6 +132,7 @@
                 "Name[ta]": "கெவின் கொஃப்லர்",
                 "Name[tr]": "Kevin Kofler",
                 "Name[uk]": "Kevin Kofler",
+                "Name[uz]": "Kevin Kofler",
                 "Name[zh_CN]": "Kevin Kofler",
                 "Name[zh_TW]": "Kevin Kofler"
             }
@@ -174,6 +177,7 @@
         "Description[tr]": "2 dosya arasındaki ayrımı grafiksel olarak gösteren bir kısım",
         "Description[ug]": "2 ھۆججەت ئارىسىدىكى پەرقنى كۆرسىتىشكە ئىشلىتىلىدىغان گىرافىكىلىق بۆلەك",
         "Description[uk]": "Модуль для графічного показу різниці між двома файлами",
+        "Description[uz]": "2 ta fayl örtasidagi farqni grafik tarzda körsatuvçi komponent",
         "Description[zh_CN]": "用于显示两个文件之间差异的图形组件",
         "Description[zh_TW]": "以圖形化方式顯示兩個檔案之間差異的部件",
         "Icon": "kompare",
@@ -243,6 +247,7 @@
         "Name[tg]": "Қисмати утилитҳои баробаркунии файлҳо",
         "Name[tr]": "KomparePart",
         "Name[uk]": "KomparePart",
+        "Name[uz]": "KomparePart",
         "Name[vi]": "KomparePart",
         "Name[xh]": "KomparePart",
         "Name[zh_CN]": "KomparePart",

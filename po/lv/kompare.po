@@ -4,13 +4,14 @@
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2007, 2008.
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kompare\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2025-11-17 11:54+0000\n"
-"PO-Revision-Date: 2024-10-26 22:33+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -62,7 +63,7 @@ msgstr "&Salīdzināt datnes..."
 #, kde-format
 msgctxt "@action"
 msgid "&Blend URL with Diff..."
-msgstr "&Pielietot URL ar atšķirībām..."
+msgstr "&Sapludināt URL ar atšķirībām..."
 
 #: app/kompare_shell.cpp:208
 #, kde-format
@@ -100,9 +101,9 @@ msgstr[2] " %1 datņu "
 #, kde-format
 msgid " %2 of %1 difference, %3 applied "
 msgid_plural " %2 of %1 differences, %3 applied "
-msgstr[0] " %2 no %1 atšķirības, %3 pielietotas "
-msgstr[1] " %2 no %1 atšķirībām, %3 pielietotas "
-msgstr[2] " %2 no %1 atšķirībām, %3 pielietotas "
+msgstr[0] " %2 no %1 atšķirības, %3 lietotas "
+msgstr[1] " %2 no %1 atšķirībām, %3 lietotas "
+msgstr[2] " %2 no %1 atšķirībām, %3 lietotas "
 
 #: app/kompare_shell.cpp:247
 #, kde-format
@@ -116,7 +117,7 @@ msgstr[2] " %1 atšķirību "
 #, kde-format
 msgctxt "@title:window"
 msgid "Blend File/Folder with diff Output"
-msgstr "Pielietot „diff“ izvadu datnei/mapei"
+msgstr "Sapludināt datni/mapi ar „diff“ izvadi"
 
 #: app/kompare_shell.cpp:329
 #, kde-format
@@ -134,23 +135,16 @@ msgstr "„Diff“ izvade"
 #, kde-format
 msgctxt "@action:button"
 msgid "Blend"
-msgstr "Pielietot"
+msgstr "Sapludināt"
 
 #: app/kompare_shell.cpp:334
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Blend this file or folder with the diff output"
-msgstr "Pielietot „diff“ izvadu šai datnei vai mapei"
+msgstr "Sapludināt šo datni vai mapi ar „diff“ izvadi"
 
 #: app/kompare_shell.cpp:335
-#, fuzzy, kde-format
-#| msgctxt "@infor:whatsthis"
-#| msgid ""
-#| "If you have entered a file or folder name and a file that contains diff "
-#| "output in the fields in this dialog then this button will be enabled and "
-#| "pressing it will open kompare's main view where the output of the entered "
-#| "file or files from the folder are mixed with the diff output so you can "
-#| "then apply the difference(s) to a file or to the files. "
+#, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
 "If you have entered a file or folder name and a file that contains diff "
@@ -159,10 +153,10 @@ msgid ""
 "file or files from the folder are mixed with the diff output so you can then "
 "apply the difference(s) to a file or to the files. "
 msgstr ""
-"Šī poga darbosies, ja ievadīsiet datnes vai mapes nosaukumu un datni, kas "
-"satur „diff“ izvadi šī lodziņa laukos, bet tās nospiešana atvērs „Kompare“ "
-"pamatskatu, kurā norādītās datnes vai datņu izvade būs sajaukta kopā ar "
-"„diff“ izvadi, lai varat pielietot atšķirību(-as) datnei vai datnēm. "
+"Šī poga būs pieejama, ja šī dialoglodziņa laukos ievadīsiet datnes vai mapes "
+"nosaukumu un datni, kas satur „diff“ izvadi. Tās nospiešana atvērs „Kompare“ "
+"galveno skatu, kurā ievadītās datnes vai mapes datņu saturs būs sapludināts "
+"ar „diff“ izvadi, lai jūs varētu lietot atšķirību(-as) datnei vai datnēm. "
 
 #: app/kompare_shell.cpp:358 app/main.cpp:195
 #, kde-format
@@ -180,7 +174,7 @@ msgstr "Avots"
 #, kde-format
 msgctxt "@title:group"
 msgid "Destination"
-msgstr "Mērķis"
+msgstr "Galamērķis"
 
 #: app/kompare_shell.cpp:363 app/main.cpp:200
 #, kde-format
@@ -202,8 +196,8 @@ msgid ""
 "then this button will be enabled and pressing it will start a comparison of "
 "the entered files or folders. "
 msgstr ""
-"Šī poga darbosies, Ja ievadīsiet divus datņu nosaukumus vai divas mapes šī "
-"lodziņa laukos, tad šīs pogas nospiešana uzsāks norādīto datņu vai mapju "
+"Šī poga būs pieejama, ja šī dialoglodziņa laukos ievadīsiet divus datņu "
+"nosaukumus vai divas mapes, un tās nospiešana sāks norādīto datņu vai mapju "
 "salīdzināšanu. "
 
 #: app/kompare_shell.cpp:399
@@ -290,8 +284,8 @@ msgid ""
 "(c) 2001-2004 John Firebaugh, (c) 2001-2005,2009 Otto Bruggeman, (c) "
 "2004-2005 Jeff Snyder, (c) 2007-2012 Kevin Kofler"
 msgstr ""
-"(c) 2001—2004 John Firebaugh, (c) 2001—2005,2009 Otto Bruggeman, (c) 2004—"
-"2005 Jeff Snyder, (c) 2007—2012 Kevin Kofler"
+"(c) 2001–2004 John Firebaugh, (c) 2001–2005,2009 Otto Bruggeman, (c) 2004–"
+"2005 Jeff Snyder, (c) 2007–2012 Kevin Kofler"
 
 #: app/main.cpp:53
 #, kde-format
@@ -373,10 +367,10 @@ msgid ""
 "show that in the viewer. -n disables the check."
 msgstr ""
 "Šis atvērs URL1 un uztvers to kā „diff“ izvadi. URL1 var būt arī '-' — tādā "
-"gadījumā programma lasīts no standarta izvades. To varat izmantot, piemēram, "
-"šādi: „cvs diff | kompare -o -“. „Kompare“ mēģinās atrast oriģinālās datnes "
-"un skatītājā parādīt uz tām pielietotās izmaiņas. Parametrs „-n“ izslēdz šo "
-"pārbaudi."
+"gadījumā programma lasīs no standarta ievades. To var izmantot, piemēram, "
+"šādi: „cvs diff | kompare -o -“. „Kompare“ pārbaudīs, vai var atrast "
+"oriģinālās datnes, tad sapludinās tās ar „diff“ izvadi un parādīs rezultātu "
+"skatītājā. Parametrs „-n“ izslēdz šo pārbaudi."
 
 #: app/main.cpp:68
 #, kde-format
@@ -384,8 +378,8 @@ msgid ""
 "This will blend URL2 into URL1, URL2 is expected to be diff output and URL1 "
 "the file or folder that the diffoutput needs to be blended into. "
 msgstr ""
-"Šis pielietos URL2 pret URL1. URL2 uztvers kā „diff“ izvadi, bet URL1 kā "
-"datni vai mapi, kam „diff“ izvade ir pielietojama. "
+"Šis sapludinās URL2 ar URL1. URL2 uztvers kā „diff“ izvadi, bet URL1 — kā "
+"datni vai mapi, ar ko „diff“ izvade jāsapludina. "
 
 #: app/main.cpp:69
 #, kde-format
@@ -450,7 +444,7 @@ msgstr "Konteksts"
 #, kde-format
 msgctxt "@option:radio format type"
 msgid "Normal"
-msgstr "Normāls"
+msgstr "Parasts"
 
 #: dialogpages/diffpage.cpp:207
 #, kde-format
@@ -473,7 +467,7 @@ msgid ""
 "unnecessarily."
 msgstr ""
 "Parasti izmanto divas vai trīs konteksta rindas. Tas padara „diff“ izvadi "
-"lasāmu un gandrīz vienmēr pielietojamu. Vairāk par trim rindām „diff“ izvadi "
+"lasāmu un gandrīz vienmēr lietojamu. Vairāk par trim rindām „diff“ izvadi "
 "tikai padarīs nevajadzīgi lielu."
 
 #: dialogpages/diffpage.cpp:220
@@ -492,7 +486,7 @@ msgstr "Formāts"
 #, kde-format
 msgctxt "@title:group"
 msgid "General"
-msgstr "Pamata"
+msgstr "Vispārīgi"
 
 #: dialogpages/diffpage.cpp:239
 #, kde-format
@@ -515,8 +509,8 @@ msgid ""
 "compared with an empty file and because of this will appear as one big "
 "insertion or deletion."
 msgstr ""
-"Kad ir ieslēgta šī opcija, „diff“ apstrādās datni, kas atrodas tikai kādā  "
-"no mapēm kā tukšu citā mapē. Tas nozīmē, ka datni salīdzina ar tukšu datni, "
+"Kad ir ieslēgta šī opcija, „diff“ apstrādās datni, kas atrodas tikai vienā "
+"no mapēm, kā tukšu otrā mapē. Tas nozīmē, ka datni salīdzina ar tukšu datni, "
 "tāpēc viss izskatīsies kā viena liela ievietošana vai dzēšana."
 
 #: dialogpages/diffpage.cpp:244
@@ -583,8 +577,8 @@ msgid ""
 "difference when something in one file is changed into SoMEthing in the other "
 "file."
 msgstr ""
-"Šī opcija ignorēs lielo/mazo burtu atšķirības. „Diff“ neparādīs izmaiņas ja "
-"vienā datnē teksts „kaut kas“ otrā datnē būtu izmainīts pret „Kau TKas“."
+"Šī opcija ignorēs lielo/mazo burtu atšķirības. „Diff“ neuzrādīs atšķirību, "
+"ja vienā datnē teksts „kaut kas“ otrā datnē būs mainīts uz „KaUt kas“."
 
 #: dialogpages/diffpage.cpp:262
 #, kde-format
@@ -643,8 +637,8 @@ msgid ""
 "This option does not always produce the right result. Due to this expansion "
 "Kompare may have problems applying the change to the destination file."
 msgstr ""
-"Šī iespēja ne vienmēr izdod korektu rezultātu. Tās rezultātā „Kompare“ var "
-"rasties grūtības izmaiņu pielietošanā mērķa datnei."
+"Šī iespēja ne vienmēr izdod korektu rezultātu. Tās dēļ „Kompare“ var rasties "
+"grūtības lietot izmaiņas galamērķa datnei."
 
 #: dialogpages/diffpage.cpp:280
 #, kde-format
@@ -686,7 +680,7 @@ msgctxt "@info:whatsthis"
 msgid ""
 "If you are uninterested in differences arising due to, for example, changes "
 "in indentation, then use this option."
-msgstr "ieslēdziet šo iespēju, ja jums neinteresē izmaiņas, piemēram, atkāpēs."
+msgstr "Ieslēdziet šo iespēju, ja jums neinteresē izmaiņas, piemēram, atkāpēs."
 
 #: dialogpages/diffpage.cpp:288
 #, kde-format
@@ -731,9 +725,9 @@ msgid ""
 "Kompare currently has some problems applying such changes so be careful when "
 "you use this option."
 msgstr ""
-"Ja ir izmaiņas, jo tabulatori ir pārvērsti par atstarpēm, šī iespēja tās "
-"noslēps. „Kompare“ šobrīd ir grūtības pielietot šādas izmaiņas, tāpēc esiet "
-"uzmanīgs ar šo opciju."
+"Ja ir izmaiņas, jo otrā datnē tabulatori ir pārvērsti par atstarpēm, šī "
+"iespēja tās noslēps. „Kompare“ šobrīd ir grūtības lietot šādas izmaiņas, "
+"tāpēc izmantojiet šo opciju piesardzīgi."
 
 #: dialogpages/diffpage.cpp:299
 #, kde-format
@@ -754,8 +748,8 @@ msgid ""
 "If this is checked you can enter a shell pattern in the text box on the "
 "right or select entries from the list."
 msgstr ""
-"Ieslēdzot šo, varat ievadīt čaulas paraugu teksta laukā vai izvēlēties starp "
-"sarakstā esošiem ierakstiem."
+"Ieslēdzot šo, varat ievadīt čaulas paraugu teksta laukā labajā pusē vai "
+"izvēlēties ierakstus no saraksta."
 
 #: dialogpages/diffpage.cpp:318
 #, kde-format
@@ -765,7 +759,7 @@ msgid ""
 "from the list."
 msgstr ""
 "Šeit varat ievadīt vai noņemt čaulas paraugu vai sarakstā izvēlēties vienu "
-"vai vairākas datnes."
+"vai vairākus ierakstus."
 
 #: dialogpages/diffpage.cpp:328
 #, kde-format
@@ -777,7 +771,8 @@ msgstr "Izlaižamo datņu nosaukumi"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "If this is checked you can enter a filename in the combo box below."
-msgstr "Ja šis ir atzīmēts, rāmītī labajā pusē varat ievadīt datnes nosaukumu."
+msgstr ""
+"Ja šis ir atzīmēts, kombinētajā lodziņā zemāk varat ievadīt datnes nosaukumu."
 
 #: dialogpages/diffpage.cpp:333
 #, kde-format
@@ -796,8 +791,8 @@ msgid ""
 "Any file you select in the dialog that pops up when you click it will be put "
 "in the dialog to the left of this button."
 msgstr ""
-"Katru pēc šīs pogas nospiešanas izlecošajā lodziņā atlasīto datni pievienos "
-"sarakstam pogas kreisajā pusē."
+"Katra datne, ko atlasīsiet dialoglodziņā, kas atveras, uzklikšķinot uz šīs "
+"pogas, tiks ievietota laukā pa kreisi no pogas."
 
 #: dialogpages/diffpage.cpp:344
 #, kde-format
@@ -869,7 +864,7 @@ msgstr "Krāsa pievienotajam:"
 #, kde-format
 msgctxt "@label:chooser"
 msgid "Applied color:"
-msgstr "Krāsa pielietotajam:"
+msgstr "Krāsa lietotajam:"
 
 #: dialogpages/viewpage.cpp:66
 #, kde-format
@@ -929,7 +924,7 @@ msgstr "Avota mape"
 #, kde-format
 msgctxt "@title:column"
 msgid "Destination Folder"
-msgstr "Mērķa mape"
+msgstr "Galamērķa mape"
 
 #: komparenavtreepart/komparenavtreepart.cpp:66
 #, kde-format
@@ -941,7 +936,7 @@ msgstr "Avota datne"
 #, kde-format
 msgctxt "@title:column"
 msgid "Destination File"
-msgstr "Mērķa datne"
+msgstr "Galamērķa datne"
 
 #: komparenavtreepart/komparenavtreepart.cpp:76
 #, kde-format
@@ -953,7 +948,7 @@ msgstr "Avota rinda"
 #, kde-format
 msgctxt "@title:column"
 msgid "Destination Line"
-msgstr "Mērķa rinda"
+msgstr "Galamērķa rinda"
 
 #: komparenavtreepart/komparenavtreepart.cpp:78
 #, kde-format
@@ -965,9 +960,9 @@ msgstr "Atšķirība"
 #, kde-format
 msgid "Applied: Changes made to %1 line undone"
 msgid_plural "Applied: Changes made to %1 lines undone"
-msgstr[0] "Pielietots: atceltas izmaiņas %1 rindā"
-msgstr[1] "Pielietots: atceltas izmaiņas %1 rindās"
-msgstr[2] "Pielietots: atceltas izmaiņas %1 rindās"
+msgstr[0] "Lietots: atceltas izmaiņas %1 rindā"
+msgstr[1] "Lietots: atceltas izmaiņas %1 rindās"
+msgstr[2] "Lietots: atceltas izmaiņas %1 rindās"
 
 #: komparenavtreepart/komparenavtreepart.cpp:456
 #, kde-format
@@ -981,9 +976,9 @@ msgstr[2] "Izmainīts %1 rindu"
 #, kde-format
 msgid "Applied: Insertion of %1 line undone"
 msgid_plural "Applied: Insertion of %1 lines undone"
-msgstr[0] "Pielietots: atcelta %1 rindas ievietošana"
-msgstr[1] "Pielietots: atcelta %1 rindu ievietošana"
-msgstr[2] "Pielietots: atcelta %1 rindu ievietošana"
+msgstr[0] "Lietots: atcelta %1 rindas ievietošana"
+msgstr[1] "Lietots: atcelta %1 rindu ievietošana"
+msgstr[2] "Lietots: atcelta %1 rindu ievietošana"
 
 #: komparenavtreepart/komparenavtreepart.cpp:464
 #, kde-format
@@ -997,9 +992,9 @@ msgstr[2] "Ievietots %1 rindu"
 #, kde-format
 msgid "Applied: Deletion of %1 line undone"
 msgid_plural "Applied: Deletion of %1 lines undone"
-msgstr[0] "Pielietots: atcelta %1 rindas dzēšana"
-msgstr[1] "Pielietots: atcelta %1 rindu dzēšana"
-msgstr[2] "Pielietots: atcelta %1 rindu dzēšana"
+msgstr[0] "Lietots: atcelta %1 rindas dzēšana"
+msgstr[1] "Lietots: atcelta %1 rindu dzēšana"
+msgstr[2] "Lietots: atcelta %1 rindu dzēšana"
 
 #: komparenavtreepart/komparenavtreepart.cpp:472
 #, kde-format
@@ -1031,7 +1026,7 @@ msgstr "&Saglabāt „Diff“ datni..."
 #, kde-format
 msgctxt "@action"
 msgid "Swap Source with Destination"
-msgstr "Mainīt vietām avotu un mērķi"
+msgstr "Mainīt vietām avotu un galamērķi"
 
 #: komparepart/kompare_part.cpp:188
 #, kde-format
@@ -1106,13 +1101,13 @@ msgstr "Rāda „diff“ izvadi no „%1“"
 #, kde-format
 msgctxt "@info:status"
 msgid "Blending diff output from %1 into file %2"
-msgstr "Pielieto „diff izvadi no „%1“ datnes „%2“ datnei"
+msgstr "Sapludina „diff“ izvadi no „%1“ datnē „%2“"
 
 #: komparepart/kompare_part.cpp:701
 #, kde-format
 msgctxt "@info:status"
 msgid "Blending diff output from %1 into folder %2"
-msgstr "Pielieto „diff“ izvadi no „%1“ mapes „%2“ mapei"
+msgstr "Sapludina „diff“ izvadi no „%1“ mapē „%2“"
 
 #: komparepart/kompare_part.cpp:752 komparepart/kompare_part.cpp:783
 #: komparepart/kompare_part.cpp:899
@@ -1121,7 +1116,7 @@ msgid ""
 "You have made changes to the destination file(s).\n"
 "Would you like to save them?"
 msgstr ""
-"Mērķa datnē(-ēs) veicāt izmaiņas.\n"
+"Galamērķa datnē(-ēs) veicāt izmaiņas.\n"
 "Vai vēlaties tās saglabāt?"
 
 #: komparepart/kompare_part.cpp:754 komparepart/kompare_part.cpp:785
@@ -1159,7 +1154,7 @@ msgstr "Ed"
 #, kde-format
 msgctxt "@item diff format"
 msgid "Normal"
-msgstr "Normāls"
+msgstr "Parasts"
 
 #: komparepart/kompare_part.cpp:840
 #, kde-format
@@ -1223,8 +1218,8 @@ msgstr ""
 "Datņu skaits „diff“ datnē: %1\n"
 "Formāts: %2\n"
 "\n"
-"Pašreizējā jaunā datne: %3\n"
-"Pašreizējā vecā datne: %4\n"
+"Pašreizējā vecā datne: %3\n"
+"Pašreizējā jaunā datne: %4\n"
 "\n"
 "Gabalu skaits: %5\n"
 "Atšķirību skaits: %6"
@@ -1281,7 +1276,7 @@ msgstr "Ed"
 #: komparepart/komparesaveoptionsbase.ui:49
 #, kde-format
 msgid "&Normal"
-msgstr "&Normāls"
+msgstr "&Parasts"
 
 #. i18n: ectx: property (text), widget (QRadioButton, m_RCSRB)
 #: komparepart/komparesaveoptionsbase.ui:56
@@ -1371,7 +1366,7 @@ msgstr "Uzskatīt jaunas datnes par tukšām"
 #: komparepart/komparesaveoptionsbase.ui:222
 #, kde-format
 msgid "Run Diff In"
-msgstr "Darbināt atšķirības"
+msgstr "Darbināt „diff“"
 
 #. i18n: ectx: property (title), widget (QGroupBox, m_CommandLineGB)
 #: komparepart/komparesaveoptionsbase.ui:247
@@ -1383,7 +1378,7 @@ msgstr "Komandrindā"
 #: komparepart/komparesaveoptionsbase.ui:256
 #, kde-format
 msgid "cd dir && diff -udHprNa -- source destination"
-msgstr "cd dir && diff -udHprNa -- avots mērķis"
+msgstr "cd mape && diff -udHprNa -- avots galamērķis"
 
 #~ msgid "The file exists or is write-protected; do you want to overwrite it?"
 #~ msgstr ""

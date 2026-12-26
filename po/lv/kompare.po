@@ -10,16 +10,16 @@ msgstr ""
 "Project-Id-Version: kompare\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2025-11-17 11:54+0000\n"
-"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 24.08.2\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Poedit 3.10\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -791,7 +791,7 @@ msgid ""
 "Any file you select in the dialog that pops up when you click it will be put "
 "in the dialog to the left of this button."
 msgstr ""
-"Katra datne, ko atlasīsiet dialoglodziņā, kas atveras, uzklikšķinot uz šīs "
+"Katra datne, ko atlasīsiet dialoglodziņā, kas atveras, noklikšķinot uz šīs "
 "pogas, tiks ievietota laukā pa kreisi no pogas."
 
 #: dialogpages/diffpage.cpp:344
@@ -1336,7 +1336,7 @@ msgstr "Pārveidot tabulatorus par atstarpēm"
 #: komparepart/komparesaveoptionsbase.ui:166
 #, kde-format
 msgid "Ignore added or removed empty lines"
-msgstr "Ignorēt pievienotas/izņemtas tukšas rindas"
+msgstr "Ignorēt pievienotas/noņemtas tukšas rindas"
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_IgnoreWhiteSpaceCB)
 #: komparepart/komparesaveoptionsbase.ui:173
@@ -1386,13 +1386,11 @@ msgstr "cd mape && diff -udHprNa -- avots galamērķis"
 #~ "pārrakstīt?"
 
 #, fuzzy
-#~| msgid "File Exists"
 #~ msgctxt "@window:title"
 #~ msgid "File Exists"
 #~ msgstr "Fails eksistē"
 
 #, fuzzy
-#~| msgid "Do Not Overwrite"
 #~ msgctxt "@action:button"
 #~ msgid "Do Not Overwrite"
 #~ msgstr "Nerakstīt"
@@ -1404,15 +1402,11 @@ msgstr "cd mape && diff -udHprNa -- avots galamērķis"
 #~ msgstr "KomparePart"
 
 #, fuzzy
-#~| msgid "&Edit..."
 #~ msgctxt "@action:button"
 #~ msgid "&Edit..."
 #~ msgstr "R&ediģēt..."
 
 #, fuzzy
-#~| msgid ""
-#~| "Clicking this will open a regular expression dialog where\n"
-#~| "you can graphically create regular expressions."
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Clicking this will open a regular expression dialog where\n"
@@ -1507,21 +1501,17 @@ msgstr "cd mape && diff -udHprNa -- avots galamērķis"
 #~ msgstr "Neizdevas atrast KompareNavigationPart."
 
 #, fuzzy
-#~| msgid "Appearance"
 #~ msgid "A&ppearance"
 #~ msgstr "Izskats"
 
 #, fuzzy
-#~| msgid "Diff"
 #~ msgid "&Diff"
 #~ msgstr "Diff"
 
 #, fuzzy
-#~| msgid "Format"
 #~ msgid "&Format"
 #~ msgstr "Formāts"
 
 #, fuzzy
-#~| msgid "Options"
 #~ msgid "O&ptions"
 #~ msgstr "Opcijas"

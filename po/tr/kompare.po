@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: kdesdk-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2025-11-17 11:54+0000\n"
-"PO-Revision-Date: 2026-11-23 18:14+0300\n"
+"PO-Revision-Date: 2026-12-29 23:32+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -159,7 +159,7 @@ msgstr ""
 #, kde-format
 msgctxt "@title:window"
 msgid "Compare Files or Folders"
-msgstr "Dosyalar veya Klasörler Karşılaştır"
+msgstr "Dosyaları veya Klasörleri Karşılaştır"
 
 #: app/kompare_shell.cpp:359 app/main.cpp:196
 #, kde-format
@@ -242,7 +242,7 @@ msgstr "Diff"
 #: app/kompareurldialog.cpp:48
 #, kde-format
 msgid "Here you can change the options for comparing the files."
-msgstr "Dosyaları karşılaştırmak için tercihleri burada değiştirebilirsiniz."
+msgstr "Dosyaları karşılaştırma seçeneklerini burada değiştirebilirsiniz."
 
 #: app/kompareurldialog.cpp:53 dialogpages/viewpage.cpp:87
 #, kde-format
@@ -253,7 +253,7 @@ msgstr "Görünüş"
 #: app/kompareurldialog.cpp:55
 #, kde-format
 msgid "Here you can change the options for the view."
-msgstr "Görünüm için tercihleri burada değiştirebilirsiniz."
+msgstr "Görünüm seçeneklerini burada değiştirebilirsiniz."
 
 #: app/kompareurldialog.cpp:101
 #, kde-format
@@ -352,7 +352,7 @@ msgstr "Cervisia diff görüntüleyicisi"
 #: app/main.cpp:66
 #, kde-format
 msgid "This will compare URL1 with URL2"
-msgstr "Bu URL1 ile URL2’yi karşılaştıracak"
+msgstr "Bu, URL1’i URL2 ile karşılaştırır"
 
 #: app/main.cpp:67
 #, kde-format
@@ -363,10 +363,10 @@ msgid ""
 "original file(s) and then blend the original file(s) into the diffoutput and "
 "show that in the viewer. -n disables the check."
 msgstr ""
-"Bu, URL1’i açacak ve ayrım çıktısı olmasını bekleyecektir. URL1 ayrıca bir "
+"Bu, URL1’i açacak ve diff çıktısı olmasını bekleyecektir. URL1 ayrıca bir "
 "“-” olabilir ve ardından standart girdiden okuyacaktır. Örneğin cvs diff | -"
 "o - ile karşılaştırın. Karşılaştır, özgün dosyaları bulup bulamayacağını "
-"denetleyecek ve ardından özgün dosyaları ayrım çıktısına harmanlayacak ve "
+"denetleyecek ve ardından özgün dosyaları diff çıktısına harmanlayacak ve "
 "bunu görüntüleyicide gösterecektir. -n denetimi devre dışı bırakır."
 
 #: app/main.cpp:68
@@ -375,7 +375,7 @@ msgid ""
 "This will blend URL2 into URL1, URL2 is expected to be diff output and URL1 "
 "the file or folder that the diffoutput needs to be blended into. "
 msgstr ""
-"Bu, URL2’yi URL1’e harmanlar; URL2’nin diff çıktısı olması ve URL1’in ayrım "
+"Bu, URL2’yi URL1’e harmanlar; URL2’nin diff çıktısı olması ve URL1’in diff "
 "çıktısının harmanlanması gereken dosya veya klasör olması beklenir."
 
 #: app/main.cpp:69
@@ -463,7 +463,7 @@ msgid ""
 "and applicable in most cases. More than 3 lines will only bloat the diff "
 "unnecessarily."
 msgstr ""
-"İçerik sıraları sayısı normalde 2 veya 3’tür. Bu diff’i birçok durumda "
+"Bağlam satırlarının sayısı normalde 2 veya 3’tür. Bu diff’i birçok durumda "
 "okunabilir ve uygulanabilir yapar. 3’ten fazla sıra diff’i gereksiz yere "
 "şişirir."
 
@@ -621,7 +621,7 @@ msgstr "Boşluk"
 #, kde-format
 msgctxt "@option:check"
 msgid "E&xpand tabs to spaces in output"
-msgstr "Çıktıda &sekmeleri boşluk olarak çevir"
+msgstr "Çıktıda &sekmeleri boşluğa çevir"
 
 #: dialogpages/diffpage.cpp:277
 #, kde-format
@@ -643,7 +643,7 @@ msgstr ""
 #, kde-format
 msgctxt "@option:check"
 msgid "I&gnore added or removed empty lines"
-msgstr "Yeni veya silinmiş boş &satırları yok say"
+msgstr "Eklenen veya kaldırılan boş &satırları yok say"
 
 #: dialogpages/diffpage.cpp:281
 #, kde-format
@@ -888,7 +888,7 @@ msgstr "Sekmeleri Boşluğa Çevir"
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Number of spaces to convert a tab character to:"
-msgstr "Sekme karakterine dönüştürülecek boşluk sayısı:"
+msgstr "Bir sekme karakterinin dönüştürüleceği boşluk sayısı:"
 
 #: dialogpages/viewpage.cpp:94
 #, kde-format
@@ -1020,7 +1020,7 @@ msgstr "&Diff’i Kaydet…"
 #, kde-format
 msgctxt "@action"
 msgid "Swap Source with Destination"
-msgstr "Kaynağı Hedef ile Değiştir"
+msgstr "Kaynak ile Hedefi Değiş Tokuş Et"
 
 #: komparepart/kompare_part.cpp:188
 #, kde-format
@@ -1189,9 +1189,9 @@ msgstr ""
 "Eski dosya: %1\n"
 "Yeni dosya: %2\n"
 "\n"
-"Format: %3\n"
-"Grub sayısı (hunk): %4\n"
-"Değişiklik sayısı: %5"
+"Biçim: %3\n"
+"Öbek sayısı: %4\n"
+"Ayrım sayısı: %5"
 
 #: komparepart/kompare_part.cpp:875
 #, kde-format
@@ -1210,13 +1210,13 @@ msgstr ""
 "İstatistikler:\n"
 "\n"
 "Diff dosya sayısı: %1\n"
-"Format: %2\n"
+"Biçim: %2\n"
 "\n"
-"Aktuel eski dosya sayısı: %3\n"
-"Aktuel yeni dosya sayısı: %4\n"
+"Geçerli eski dosya: %3\n"
+"Geçerli yeni dosya: %4\n"
 "\n"
-"Grub sayısı(hunk): %5\n"
-"Değişiklik sayısı: %6"
+"Öbek sayısı: %5\n"
+"Ayrım sayısı: %6"
 
 #. i18n: ectx: Menu (difference)
 #: komparepart/komparepartui.rc:17
@@ -1240,7 +1240,7 @@ msgstr "Görünüm"
 #, kde-format
 msgctxt "@title"
 msgid "View Settings"
-msgstr "Ayarları Göster"
+msgstr "Görünüm Ayarları"
 
 #: komparepart/kompareprefdlg.cpp:45
 #, kde-format
@@ -1330,7 +1330,7 @@ msgstr "Sekmeleri boşluğa çevir"
 #: komparepart/komparesaveoptionsbase.ui:166
 #, kde-format
 msgid "Ignore added or removed empty lines"
-msgstr "Eklenen veya kaldırılan boş satırları yok say"
+msgstr "Eklenen veya kaldırılan boş &satırları yok say"
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_IgnoreWhiteSpaceCB)
 #: komparepart/komparesaveoptionsbase.ui:173

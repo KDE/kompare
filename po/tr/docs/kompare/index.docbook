@@ -1,0 +1,1699 @@
+<?xml version="1.0" ?>
+<!DOCTYPE book PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN" "dtd/kdedbx45.dtd" [
+   <!ENTITY % addindex "IGNORE">
+   <!ENTITY % Turkish "INCLUDE">
+]>
+
+<book id="kompare" lang="&language;">
+
+<bookinfo>
+ <title
+>&kompare; El Kitabı</title>
+
+ <authorgroup>
+
+<author
+><firstname
+>Sean</firstname
+><surname
+>Wheller</surname
+><email
+>sean@inwords.co.za</email
+></author>
+ <othercredit role="translator"
+><firstname
+>Emir</firstname
+><surname
+>SARI</surname
+><affiliation
+><address
+><email
+>emir_sari@icloud.com</email
+></address
+></affiliation
+><contrib
+>Çeviri</contrib
+></othercredit
+> 
+ </authorgroup>
+
+<copyright>
+<year
+>2007</year>
+<holder
+>Sean Wheller</holder>
+</copyright>
+
+ <legalnotice
+>&FDLNotice;</legalnotice>
+
+<date
+>2016‒07‒05</date>
+<releaseinfo
+>4.1.3 (Uygulamalar 16.04)</releaseinfo>
+
+<!-- Abstract about this handbook -->
+
+<abstract>
+<para
+>&kompare;, kaynak dosyalar arasındaki ayrımların görüntülenmesini ve birleştirilmesini sağlayan bir &GUI; ön yüz programıdır. &kompare;, dosyalardaki veya klasör içeriklerindeki ayrımları karşılaştırmak için kullanılabilir. &kompare; çeşitli diff biçimlerini destekler ve görüntülenen bilgi düzeyini özelleştirmek için birçok seçenek sunar.</para>
+</abstract>
+
+
+<keywordset>
+<keyword
+>KDE</keyword>
+<keyword
+>Kompare</keyword>
+<keyword
+>Diff</keyword>
+<keyword
+>Birleştir</keyword>
+<keyword
+>Yama</keyword>
+<keyword
+>Öbek</keyword>
+</keywordset>
+
+</bookinfo>
+
+<chapter id="introduction">
+<title
+>Giriş</title
+> 
+
+<para
+>İki veya daha çok kişi bir dosya üzerinde çalışıp onu birbirleri arasında gidip getirdiğinde, dosyanın yeni bir sürümünde veya kopyasında hangi değişikliklerin yapıldığını görmek zorlaşır. Yeni kopyayı ve özgününü, oluşturuldukları uygulamada yan yana açmak bir çözümdür; ancak zahmetli, zaman alıcı ve hataya açıktır. Ayrımları (kısaca diff) gösteren bir program burada işe yarar.</para>
+
+<para
+>Bekleneceği gibi böyle bir program için uygun bir ad <quote
+>diff</quote
+> olurdu. Nitekim <ulink url="https://www.gnu.org/software/diffutils/"
+>diff</ulink
+> programı çoğu &Linux; tabanlı sistemde kuruludur ve tam da bu amaçla kullanılır. Geliştiriciler sık sık diff’i, bir kaynak kod dosyasının sürümleri arasındaki ayrımları göstermek için bir komut satırı aracı olarak kullanır. Ancak diff’in kullanımı kaynak kod dosyalarındaki ayrımları göstermekle sınırlı değildir, birçok metin tabanlı dosya türünde kullanılabilir.</para>
+
+<para
+>Diff’i komut satırından kullanmak kafa karıştırıcı olabilir; diff komut söz dizimini öğrenmek ve çıktıyı çözmek çoğu kişiyi şaşkına çevirebilir. &kompare; burada devreye girer. Diff programına grafiksel bir ön yüz sağlayan arayüz, kaynak ve hedef dosyaları tüm ayrımlar kendiliğinden vurgulanmış olarak yan yana görüntüler. Bu başlangıç noktasından sonra bir dosyadaki değişiklikler, seçerek ve denetimli bir biçimde sırayla diğer dosyaya uygulanabilir. Tüm değişikliklerin uygulanması gerekmez ve bir değişikliği uygularsanız her zaman &apos;geri alabilirsiniz&apos;. Gereken tüm değişiklikler uygulandığında kaydedilebilir ve dosyayı oluşturmak için kullanılan özgün uygulamada olağan biçimde görüntülenirler.</para>
+
+<para
+>&kompare;, bir kaynak ve hedef dosya arasındaki ayrımları görüntülemenin yanı sıra &apos;diff&apos; denilen özel bir dosyayı oluşturmak ve görüntülemek için de kullanılabilir. Bu dosya, iki kaynak arasındaki ayrımları, dosyanın başka herhangi bir kopyasındaki değişiklikleri görüntülemek ve uygulamak için kullanılabilen tek bir dosyada yakalar. Örneğin iki kişinin bir belgeyi düzenlediğini düşünün. Birinci kişi değişiklik yapmak ve yalnızca yapılan değişiklikleri ikinci kişiye göndermek istiyor. Olağan durumda birinci kişi, değiştirilen belgenin tam bir kopyasını ikinci kişiye gönderir; ikinci kişinin de değiştirilen belgeyi değiştirilmemiş sürümle yan yana karşılaştırması gerekirdi. Bunun süreci, önceki paragraflarda anlattığımıza çok benzer. &kompare; ile birinci kişi önce değiştirilecek dosyanın yerel bir kopyasını oluşturur, sonra değişiklikleri yapar ve özgün kopyayla değiştirilmiş kopyayı karşılaştırır. Artık &kompare; kullanılarak yalnızca yapılan değişiklikleri yakalayan bir diff dosyası oluşturulabilir. Bu, değişiklikleri içeren tüm bir dosya yerine ikinci kişiye gönderilebilir.</para>
+
+<para
+>&kompare; kullanan ikinci kişi diff dosyasını görüntüleyebilir, belgenin yerel kopyasıyla karşılaştırabilir ve birinci kişinin yaptığı değişiklikleri uygulayabilir. Böylece süreç, belgenin birçok sürümü boyunca sürebilir; herkes değişiklikler yapar, diff’ler oluşturur, bunları dağıtır ve uygular. Bu süreç genellikle <quote
+>yamalama</quote
+> olarak adlandırılır; bu terim, özellikle diff dosyalarını uygulamak için tasarlanmış bir başka komut satırı aracı olan <quote
+>patch</quote
+> adlı programdan gelir.</para>
+
+<para
+>Bazen insanlar bir dosyayı aynı anda düzenler. Bu durumda, belgede tam olarak aynı satırda değişiklik yapmaları olasıdır. Bu bir sorun yaratır, çünkü dikkatli olunmazsa insanlar aldıkları diff dosyalarını uygularken birbirlerinin çalışmalarının üzerine yazabilir. Neyse ki diff ve patch programlarının geliştiricileri bunu göz önüne almıştır; bu nedenle bu araçlar, elle müdahale olmadan bu tür değişikliklerin uygulanmasına izin vermez. Bu duruma ulaşıldığında buna <quote
+>çakışma</quote
+> denir. &kompare;, hangi değişikliklerin hangi dosyaya uygulanacağına karar vererek çakışmaları elle çözebilmeniz için onları görüntüler.</para>
+
+<para
+>&kompare; ayrıca dosya değişikliklerini klasör düzeyinde karşılaştırmak için de çok iyi bir programdır. Klasörleri karşılaştırmak için kullanıldığında &kompare;, alt klasörleri ve bunların dosya içeriklerini ayrımlar için özyineli olarak inceler. Bu kullanımda, ayrım bulunan her dosya &kompare; tarafından kendiliğinden açılır ve çeşitli dosyalar arasında kolayca dolaşılabilecek biçimde listelenir.</para>
+
+</chapter>
+
+<chapter id="using">
+<title
+>&kompare; Kullanımı</title>
+
+<sect1 id="getting-started">
+<title
+>Başlangıç</title>
+
+<para
+>Bu bölüm, &kompare; uygulamasını başlatma yönergelerini ve &kompare; ana arayüzünün tez bir tanıtımını sunar.</para>
+
+<sect2 id="starting-kompare">
+<title
+>&kompare; Uygulamasını Başlatma</title>
+
+<para
+>&kompare; uygulamasını başlatmak için bir kısayol, uygulama menüsünde Geliştirme grubunda bulunabilir: <menuchoice
+><guimenu
+>Geliştirme</guimenu
+><guimenuitem
+>Kompare</guimenuitem
+></menuchoice
+>.</para>
+
+<para
+>&kompare; başlatıldığında yaptığı ilk şey, karşılaştırmak istediğiniz dosyaları seçeceğiniz bir iletişim kutusu görüntülemektir. Diff özellikleri ve görünüşü için özel ayarlar da seçilebilir. Dosya formunda karşılaştırılacak bir kaynak ve bir hedef seçin. Bu, herhangi iki dosya, iki klasör veya bir &URL; ve bir dosya olabilir. Kaynak ve hedef seçildikten sonra <guibutton
+>Karşılaştır</guibutton
+> düğmesine tıklayın.</para>
+
+<para
+>&kompare; ayrımları bulduktan sonra ana arayüzü görüntüler. İki dosya veya bir URL ile bir dosya karşılaştırılırken süreç yalnızca birkaç saniye sürer. Ancak çok sayıda alt klasör ve dosya içeren klasörler karşılaştırılırken bu süreç uzun sürebilir.</para>
+
+<para
+>Diff ve görünüş formlarındaki seçeneklerin açıklaması için <xref linkend="configure-preferences"/> bölümüne bakın.</para>
+</sect2>
+
+<sect2 id="main-interface">
+<title
+>Ana Arayüz</title>
+
+<para
+>Bu bölüm, şu alanlardan oluşan ana arayüzün tez bir tanıtımını sunar:</para>
+<itemizedlist>
+<listitem
+><para
+>Menüler</para
+></listitem>
+<listitem
+><para
+>Araç Çubuğu</para
+></listitem>
+<listitem
+><para
+>Kaynak ve Hedef Klasörler</para
+></listitem>
+<listitem
+><para
+>Kaynak ve Hedef Dosyalar</para
+></listitem>
+<listitem
+><para
+>Kaynak ve Hedef Satır Değişiklikleri</para
+></listitem>
+<listitem
+><para
+>Kaynak ve Hedef Metin Görünümü</para
+></listitem>
+<listitem
+><para
+>Durum Çubuğu</para
+></listitem>
+</itemizedlist>
+
+<sect3 id="menus">
+<title
+>Menüler</title>
+<para
+>&kompare;, menüyle yönetilen bir arayüz sağlar. Menü ögelerinin ve seçeneklerinin açıklaması <xref linkend="command-reference"/> bölümünde verilmiştir.</para>
+</sect3>
+
+<sect3 id="toolbar">
+<title
+>Araç Çubuğu</title>
+<para
+>&kompare; araç çubuğu, en sık kullanılan diff ve birleştirme işlemlerine kısayollar sağlar. Araç çubuğunun yönü, metin konumu, simge boyutu ve hangi kısayol simgelerinin görüntüleneceği, araç çubuğuna fareyle sağ tıklandığında açılan araç çubuğu bağlam menüsünden özelleştirilebilir. Araç çubuğu bağlam menüsü, araç çubuğunun gizlenmesini de sağlar. Araç çubuğu gizliyse ve yeniden göstermek istiyorsanız <menuchoice
+><guimenu
+>Ayarlar</guimenu
+><guimenuitem
+>Araç Çubuğunu Göster</guimenuitem
+></menuchoice
+> ögesini seçin.</para>
+</sect3>
+
+<sect3 id="source-destination-folders">
+<title
+>Kaynak ve Hedef Klasörler</title>
+<para
+>Kaynak klasör ve hedef klasör bölmeleri, karşılaştırılan dosyaların bulunduğu klasörleri görüntüler. Karşılaştırmada çok sayıda alt klasör varsa bir klasörü seçmek, o klasörde kaynakla hedef arasında ayrım bulunan ilk belgeyi görüntüler.</para>
+</sect3>
+
+<sect3 id="source-destination-files">
+<title
+>Kaynak ve Hedef Dosyalar</title>
+<para
+>Kaynak ve hedef dosya bölmesi, o anda seçili kaynak veya hedef klasörde ayrım bulunan dosyaları görüntüler. Bir klasörde ayrım içeren birden çok belge varsa ayrım içeren tüm belgeler listelenir. Seçili belge görüntülenir.</para>
+</sect3>
+
+<sect3 id="source-destination-lines">
+<title
+>Kaynak ve Hedef Satır Değişiklikleri</title>
+<para
+>Kaynak ve hedef satır değişiklikleri bölmesi, geçerli kaynak ve hedef belgeler arasında bulunan ayrımları özetler. Bölmede bir kaydı seçmek ayrımı vurgular ve seçer. Bu, çok sayıda ayrım içeren uzun belgelerde gezinmenin ve onları incelemenin yararlı bir yoludur.</para>
+</sect3>
+
+<sect3 id="source-destination-view">
+<title
+>Kaynak ve Hedef Görünümü</title>
+<para
+>Kaynak ve hedef görünümü, &kompare; uygulamasının ana çalışma alanıdır. O anda seçili kaynak ve hedef dosyanın içeriği ve vurgulanan ayrımları burada satır numaralarıyla görüntülenir.</para>
+</sect3>
+
+<sect3 id="text-view">
+<title
+>Metin Görünümü</title>
+<para
+><guilabel
+>Metin Görünümü</guilabel
+> varsayılan olarak görüntülenmez. <menuchoice
+><guimenu
+>Ayarlar</guimenu
+><guimenuitem
+>Metin Görünümünü Göster</guimenuitem
+></menuchoice
+> ögesi seçilerek açılabilir.</para>
+<!-- Other than a notepad, what is this text view good for?  -->
+</sect3>
+
+<sect3 id="statusbar">
+<title
+>Durum Çubuğu</title>
+<para
+>Durum çubuğu, karşılaştırılmakta olan geçerli kaynak ve hedef dosyanın veya klasörün bir özetini sağlar. Durum çubuğu ayrıca geçerli belgede bulunan değişiklik sayısını bildirir ve uygulanan ayrımları sayar. Bunun yanı sıra ayrım içeren belgelerin toplam sayısını ve bu kümeden seçili olan geçerli belgenin numarasını gösterir. Örneğin iki klasör üzerinde çalıştırılan bir karşılaştırma, ayrım içeren 1890 dosya döndürebilir. O anda seçili belge, 1890 belgenin 18. belgesidir.</para>
+</sect3>
+</sect2>
+</sect1>
+
+<sect1 id="viewing-differences">
+<title
+>Ayrımları Görüntüleme</title>
+
+<sect2 id="managing-screen-real-estate">
+<title
+>Ekran Alanını Yönetme</title>
+<para
+>&kompare;, kaynak ve hedef dosyayı ana arayüz görünümü çalışma alanının eşit yüzdelerini kullanarak görüntüler. Bu görünüm alanı, ayrımları görüntülerken ekran alanı kullanımını eniyilemeye yardımcı olan bazı özellikler sağlar:</para>
+<variablelist>
+<varlistentry>
+<term
+>Çift Kaydırma Çubuğu</term>
+<listitem
+><para
+>En belirgin özellik, görünüm alanının hem sağ hem alt kenarında kaydırma çubukları bulunmasıdır. Kaydırma çubuklarını kullanarak karşılaştırmada hızla ilerlemek olanaklıdır.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+>Ortak Tutamaç</term>
+<listitem
+><para
+>Kaynak ve hedef görünümü arasındaki dikey boşluk, yalnızca her bölmedeki satırların başlangıcını ve sonunu açıkça görmeyi olanaklı kılmakla kalmaz; aynı zamanda görünüm bölmesini oluşturan kaynak ve hedef görünümlerinin kapladığı yüzdeyi ayarlamayı sağlayan bir tutamaçtır. Görünümlerden birinin bölme boyutunu değiştirmek için fare işaretçisini tutamacın üzerine getirin, ardından fare düğmesini basılı tutup sola veya sağa sürükleyin. Doğal olarak, bir bölmenin alanını artırmak, görünüm paneli alanında karşıt bölmeye kalan alanı azaltır.</para>
+<para
+>Dolaşım paneli ile kaynak ve hedef görünümü arasında ikinci bir yatay tutamaç vardır.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+>Yanaştırma</term>
+<listitem>
+<para
+>Dolaşım paneli, panelin sağ üstündeki <inlinemediaobject
+> <imageobject
+><imagedata fileref="undock.png" format="PNG"/></imageobject
+></inlinemediaobject
+> simgesine tıklanarak ana arayüzden ayrılabilir. Bu, onu kendi penceresinde açar ve ekranda taşımanızı sağlar. <inlinemediaobject
+><imageobject
+><imagedata fileref="dock.png" format="PNG"/></imageobject
+></inlinemediaobject
+> simgesine tıklayarak dolaşım panelini gizleyebilirsiniz bile. Gizli bir dolaşım çubuğunu yeniden görüntülemek için menü çubuğuna &RMB; ile tıklayın ve bağlam menüsünden <guilabel
+>Dolaşım</guilabel
+> ögesini seçin. </para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+>Durum Çubuğunu Açma/Kapatma</term>
+<listitem>
+<para
+>Görünüm panelinin durum çubuğu <menuchoice
+><guimenu
+>Ayarlar</guimenu
+><guimenuitem
+>Durum Çubuğunu Göster</guimenuitem
+></menuchoice
+> ögesi seçilerek açılıp kapatılabilir.</para>
+</listitem>
+</varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="switching-source-and-destination-view">
+<title
+>Kaynak ve Hedef Görünümlerini Değiştirme</title>
+
+<para
+>Bazen, ayrımların uygulanacağı dosyayı kaynak olarak düşünmek yararlı olabilir. Örneğin bir dosyanın değiştirilmiş iki sürümünü karşılaştırırken bir dosyada diğerinden çok daha fazla değişiklik olduğunu keşfettiğinizde. Daha çok değişiklik içeren dosyanın kaynak olması daha iyi olur, çünkü o zaman daha az ayrımın uygulanması gerekir.</para>
+<para
+>Bu durumda <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Kaynak ile Hedefi Değiş Tokuş Et</guimenuitem
+></menuchoice
+> ögesini seçin. Bu, tüm &kompare; panellerinde görüntülenen dosyaları yer değiştirir.</para>
+</sect2>
+	
+<sect2 id="display-difference-statistics">
+<title
+>Ayrım İstatistiklerini Görüntüleme</title>
+<para
+>Ayrımlara tez bir genel bakış için <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>İstatistikleri Göster</guimenuitem
+></menuchoice
+> ögesini seçin. Bu, <guilabel
+>Diff İstatistikleri</guilabel
+> iletişim kutusunu görüntüler. Şu bilgiler sağlanır:</para>
+<variablelist>
+<varlistentry>
+<term
+><guilabel
+>Eski dosya:</guilabel
+></term>
+<listitem
+><para
+>Genellikle kaynak dosya olan veya değiştirilmemiş dosyanın adı.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Yeni dosya:</guilabel
+></term>
+<listitem
+><para
+>Genellikle hedef dosya olan veya değiştirilmiş ve ayrımların uygulanacağı dosyanın adı.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Biçim</guilabel
+></term>
+<listitem
+><para
+>Ayrımı görüntülemek için kullanılan diff biçimi (<xref linkend="diff-format"/> bölümüne bakın).</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Öbek sayısı:</guilabel
+></term>
+<listitem>
+<para
+>Ayrımda bulunan öbek sayısı.</para>
+<para
+>Öbek, kaynak ile hedef arasında farklı olarak imlenmiş ve diff biçiminin <guilabel
+>Bağlam Satırları</guilabel
+> değerine bağlı olarak bağlam satırları da içerebilen bir satır <quote
+><emphasis
+>kümesidir</emphasis
+></quote
+> (<xref linkend="diff-format"/> bölümüne bakın).</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Ayrım sayısı</guilabel
+></term>
+<listitem
+><para
+>Bulunan öbeklerin değil, gerçek ayrımların sayısı. İki veya daha çok değişikliğin satır değişikliği aralığı ve bağlam satırları örtüştüğünde bir öbek, bir veya daha çok ayrım içerebilir.</para
+></listitem>
+</varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="navigating-the-difference-view">
+<title
+>Ayrım Görünümünde Dolaşma</title>
+<para
+>&kompare;, dosya düzeyinde ayrımlar ve klasör ağaçları karşılaştırılırken birden çok ayrım dosyası arasında hızlı dolaşmayı sağlar.</para>
+
+<sect3 id="selecting-a-difference">
+<title
+>Bir Ayrımı Seçme</title>
+<para
+>Bir ayrım şu yollarla seçilebilir:</para>
+<itemizedlist>
+<listitem
+><para
+>Kaynak ve Hedef Satır Değişiklikleri bölmesinde (ana pencerenin sağ üstü) bir satıra tıklayarak.</para
+></listitem>
+<listitem
+><para
+>Görünüm bölmesinde vurgulanan ayrıma tıklayarak.</para
+></listitem>
+<listitem
+><para
+>bir karşılaştırmada listelenen ayrımlar arasında gezerek (<xref linkend="traversing-differences"/> bölümüne bakın).</para
+></listitem>
+</itemizedlist>
+<para
+>Bir ayrım seçildiğinde <quote
+>odakta</quote
+> sayılır ve seçili olmayan ayrımlardan daha parlak bir renkle görüntülenir.</para>
+</sect3>
+			
+<sect3 id="traversing-differences">
+<title
+>Ayrımlar Arasında Gezme</title>
+<para
+>Bir karşılaştırma çok sayıda ayrım bulduğunda onları incelemenin en iyi yollarından biri, ayrımlar arasında mantıksal bir sırayla, genellikle yukarıdan aşağıya gezmektir.</para>
+<para
+>&kompare;, varsayılan olarak bir karşılaştırmada bulunan ilk ayrımı seçer. <menuchoice
+><guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Sonraki Ayrım</guimenuitem
+></menuchoice
+> (<keycombo action="simul"
+>&Ctrl;<keycap
+>Aşağı</keycap
+></keycombo
+>) ögesini seçtiğinizde geçerli seçimi izleyen ayrım odağa alınır. Geçerli ayrımdan önceki ayrımı seçmek için <menuchoice
+><guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Önceki Ayrım</guimenuitem
+></menuchoice
+> (<keycombo action="simul"
+>&Ctrl;<keycap
+>Yukarı</keycap
+></keycombo
+>) ögesini seçin.</para>
+<para
+>Bu yolla ayrımlar arasında düzenli biçimde gezmek, inceledikçe ayrımları uygulamak ve geri almak olanaklıdır.</para>
+</sect3>
+
+<sect3 id="switching-between-files">
+<title
+>Dosyalar Arasında Geçiş Yapma</title>
+<para
+>Klasör düzeyinde bir karşılaştırma yapıldığında ayrım içeren birçok dosya bulunabilir. Karşılaştırılan ve ayrım bulunan dosyaların tam listesi <quote
+>Kaynak ve Hedef Klasörler</quote
+> ve <quote
+>Kaynak ve Hedef Dosyalar</quote
+> bölmelerinde verilir. Ancak &kompare;, kaynakla hedef arasındaki ayrımları her seferinde tek bir karşılaştırma için görüntüler.</para>
+<para
+>Bu durumda belgeler arasında geçiş yapmak için şu seçenekler kullanılabilir:</para>
+<itemizedlist>
+<listitem
+><para
+><quote
+>Kaynak ve Hedef Dosyalar</quote
+> bölmesinde bulunan dosya ayrımlarını görüntülemek için <quote
+>Kaynak ve Hedef Klasörler</quote
+> bölmesini, ardından bir dosyayı seçin.</para
+></listitem>
+<listitem
+><para
+><quote
+>Kaynak ve Hedef Dosyalar</quote
+> bölmesinde bulunan önceki veya sonraki ayrım dosyasını görüntülemek için <menuchoice
+><guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Önceki Dosya</guimenuitem
+></menuchoice
+> (<keycombo action="simul"
+>&Ctrl;<keycap
+>Sayfa Yukarı</keycap
+></keycombo
+>) veya <menuchoice
+><guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Sonraki Dosya</guimenuitem
+></menuchoice
+> (<keycombo action="simul"
+>&Ctrl;<keycap
+>Sayfa Aşağı</keycap
+></keycombo
+>) ögesini seçin.</para>
+</listitem>
+</itemizedlist>
+</sect3>
+</sect2>
+</sect1>
+
+<sect1 id="merging-differences">
+<title
+>Ayrımları Birleştirme</title>
+
+<para
+>&kompare;, ayrımları uygulama ve geri alma işini işaretleyip tıklamak kadar kolaylaştırır. Tüm işlemler bellekte gerçekleştirildiğinden ve kaydetme işlemi yapılana kadar diskteki dosyalara yazılmadığından bir ayrım üzerinde birden çok uygulama ve geri alma işlemi yapılabilir.</para>
+
+<sect2 id="applying-a-difference">
+<title
+>Bir Ayrımı Uygulama</title>
+<para
+>Bir ayrımı uygulamak için vurgulanan ayrım bölgesine tıklayın, ardından <menuchoice
+><guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Ayrımı Uygula</guimenuitem
+></menuchoice
+> (<keycombo
+><keycap
+>Boşluk</keycap
+></keycombo
+>) ögesini seçin.</para>
+</sect2>
+
+<sect2 id="unapplying-a-difference">
+<title
+>Bir Ayrımı Geri Alma</title>
+<para
+>Bir ayrımı geri almak için önceden uygulanan, vurgulanan ayrım bölgesine tıklayın, ardından <menuchoice
+><guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Ayrımı Geri Al</guimenuitem
+></menuchoice
+> (<keycombo
+>&Backspace;</keycombo
+>) ögesini seçin.</para>
+</sect2>
+	
+<sect2 id="applying-all-differences">
+<title
+>Tüm Ayrımları Uygulama</title>
+<para
+>Dosyalar arasındaki ayrımları inceleyip tümünü kabul edilebilir bulduktan sonra <menuchoice
+><guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Tümünü Uygula</guimenuitem
+></menuchoice
+> (<keycombo action="simul"
+>&Ctrl;<keycap
+>A</keycap
+></keycombo
+>) ögesini seçerek hepsini tek bir işlemle uygulamak olanaklıdır.</para>
+</sect2>
+
+<sect2 id="unapplying-all-differences">
+<title
+>Tüm Ayrımları Geri Alma</title>
+<para
+>Önceden uygulanan tüm ayrımları geri almak için <menuchoice
+><guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Tümünü Geri Al</guimenuitem
+></menuchoice
+> (<keycombo action="simul"
+>&Ctrl;<keycap
+>U</keycap
+></keycombo
+>) ögesini seçin.</para>
+</sect2>
+
+<sect2 id="saving-changes">
+<title
+>Değişiklikleri Kaydetme</title>
+<para
+>Ayrımlar uygulandıktan sonra <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Kaydet</guimenuitem
+></menuchoice
+> veya <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Tümünü Kaydet</guimenuitem
+></menuchoice
+> ögesi seçilerek kaydedilebilir.</para>
+<para
+>Uygulanan ayrımlar hem kaynak hem hedef dosyaya kaydedilir.</para>
+</sect2>
+</sect1>
+
+<sect1 id="working-with-diff-files">
+<title
+>Diff Dosyalarıyla Çalışma</title>
+<para
+>Diff dosyaları, yalnızca dosyalar arasında veya bir klasör sistemindeki bir dizi dosyada yapılan değişiklikleri içerir; satır değişikliklerinden önce ve sonra birkaç bağlam satırı içerebilir veya içermeyebilir. Bir satır değişikliği ve bağlam satırlarının toplamına öbek denir. Bu nedenle bir diff dosyası, bir veya daha çok dosyadan birden çok öbek içerebilir. İki veya daha çok öbeğin bağlam satırları örtüştüğünde tek bir öbek sayılırlar. Diff dosyaları şunlar için kullanılabilir:</para>
+<itemizedlist>
+<listitem
+><para
+>Öbeklerin içerdiği değişiklikleri özgün bir dosyaya uygulamak.</para
+></listitem>
+<listitem
+><para
+>Öbeklerin içerdiği değişiklikleri bir dosyaya veya bir klasör sistemindeki özgün dosyalar kümesine uygulamak.</para
+></listitem>
+<listitem
+><para
+>Özgün bir dosyaya veya bir klasör sistemindeki özgün dosyalar kümesine uygulanmadan önce değiştirilmek.</para
+></listitem>
+</itemizedlist>
+
+<sect2 id="creating-a-diff">
+<title
+>Diff Oluşturma</title>
+<para
+>Bir diff dosyası oluşturmak için &kompare; içinde bir karşılaştırma görüntüleniyor olmalıdır. Durum buysa <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Diff’i Kaydet…</guimenuitem
+></menuchoice
+> ögesini seçin. Bu, <guilabel
+>Diff Seçenekleri</guilabel
+> iletişim kutusunu görüntüler (diff biçimleri ve seçenekleriyle ilgili daha çok bilgi için <xref linkend="diff-settings"/> bölümüne bakın). Bu seçenekleri yapılandırdıktan sonra <guibutton
+>Kaydet</guibutton
+> düğmesine tıklayın ve diff’i <filename class="extension"
+>.diff</filename
+> uzantılı bir dosyaya kaydedin.</para>
+</sect2>
+
+<sect2 id="displaying-a-diff">
+<title
+>Diff Görüntüleme</title>
+<para
+>Bir diff dosyasının içeriğini, dosyayı <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Diff Aç…</guimenuitem
+></menuchoice
+> ögesinden açarak &kompare; içinde görüntülemek olanaklıdır.</para>
+<para
+>Bir diff dosyası görüntülenirken kaynak ve hedef dosya arasındaki öbekler gösterilir; yalnızca öbeklerin gösterildiğini, değiştirilmemiş satırların gösterilmeyeceğini unutmayın. Bazı durumlarda bir diff dosyası 0 bağlam satırıyla oluşturulur. Bu durumda yalnızca değişen satırlar görüntülenir.</para>
+<para
+>Bir diff dosyası birden çok dosyadan öbekler içeriyorsa &kompare; her dosyanın öbeklerini birer birer görüntüler ve bu bilgi yalnızca diff dosyasının içeriğinden gelse de gerçek dosyalarmış gibi dosyalar arasında geçiş yapabilirsiniz.</para>
+</sect2>
+
+<sect2 id="applying-a-diff">
+<title
+>Bir Diff Dosyasındaki Ayrımları Uygulama</title>
+<para
+>Bir diff dosyasındaki ayrımları görüntülerken, kaynak ve hedef dosyaları karşılaştırırken yaptığınız gibi ayrım uygulamak olanaklıdır (<xref linkend="merging-differences"/> bölümüne bakın).</para>
+</sect2>
+
+<sect2 id="blending-a-diff">
+<title
+>Bir &URL;’yi Diff ile Harmanlama</title>
+<para
+>Bir diff dosyası sağlandığı durumlarda diff’teki öbekleri bir dosyayla veya klasörle karşılaştırmak olanaklıdır. Bunun için <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>URL’yi Diff ile Harmanla…</guimenuitem
+></menuchoice
+> ögesini seçin. Ardından <guilabel
+>Dosya/Klasör</guilabel
+> ve <guilabel
+>Diff Çıktısı</guilabel
+> yollarını girin.</para>
+<para
+>Bir kaynak dosya ile bir diff dosyası arasındaki ayrımları görüntülerken, kaynak ve hedef dosyaları karşılaştırırken yaptığınız gibi ayrım uygulamak olanaklıdır (<xref linkend="merging-differences"/> bölümüne bakın).</para>
+</sect2>
+
+</sect1>
+</chapter>
+
+<chapter id="configure-preferences">
+<title
+>Tercihleri Yapılandırma</title>
+
+<para
+>&kompare;, kullanıcıların ana arayüzde ayrım biçimlendirmesine yönelik görünüş tercihlerini ve diff programının davranış özelliklerini ayarlamasını sağlar. <guilabel
+>Tercihler</guilabel
+> iletişim kutusuna <menuchoice
+><guimenu
+>Ayarlar</guimenu
+><guisubmenu
+>&kompare; Uygulamasını Yapılandır…</guisubmenu
+></menuchoice
+> ögesi seçilerek erişilebilir.</para>
+
+<para
+>Görünüş tercihlerini yapılandırmak için <guilabel
+>Görünüm</guilabel
+> menü ögesini seçin (<xref linkend="view-settings"/> bölümüne bakın).</para>
+
+<para
+>Diff programı özelliklerinin tercihlerini yapılandırmak için <guilabel
+>Diff</guilabel
+> menü ögesini seçin (<xref linkend="diff-settings"/> bölümüne bakın).</para>
+
+<sect1 id="view-settings">
+<title
+>Görünüm Ayarları</title>
+<para
+><guilabel
+>Tercihler</guilabel
+> iletişim kutusundaki <guimenu
+>Görünüm</guimenu
+> sayfası, <guilabel
+>Görünüş</guilabel
+> ve <guilabel
+>Yazı Tipleri</guilabel
+> sekmeli formlarını görüntüler.</para>
+
+<sect2 id="appearance">
+<title
+>Görünüş</title>
+<para
+><guilabel
+>Görünüş</guilabel
+> formu; ana arayüzde ayrımları belirtmek için kullanılan <guilabel
+>Renkler</guilabel
+>, yukarı ve aşağı kaydırırken <guilabel
+>Fare Tekerleği</guilabel
+> davranışı ve <guilabel
+>Sekmeleri Boşluğa Çevir</guilabel
+> dönüşümünün nasıl yönetileceğiyle ilgili denetimler sağlar.</para>
+<screenshot>
+<screeninfo
+>&kompare; Görünüş Ayarları</screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="settings-view1.png" format="PNG"/>
+      </imageobject>
+        <textobject>
+        <phrase
+>&kompare; Görünüş Ayarları</phrase>
+      </textobject>
+    </mediaobject>
+</screenshot>
+<variablelist>
+<title
+>Renk Grubu</title>
+<para
+>Ayrımlar görüntülenirken kullanılan renk tercihlerini ayarlamak üzere, şu durumlar için <guilabel
+>Renk Seç</guilabel
+> iletişim kutusunu görüntülemek amacıyla renk düğmesine tıklayın:</para>
+<varlistentry>
+<term
+><guilabel
+>Kaldırılan renk</guilabel
+></term>
+<listitem
+><para
+>Kaynak ile hedef arasında kaldırılmış, var olmayan satırlar.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Değiştirilen renk</guilabel
+></term>
+<listitem
+><para
+>Kaynak ile hedef arasında değiştirilmiş satırlar. </para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Eklenen renk</guilabel
+></term>
+<listitem
+><para
+>Kaynak ile hedef arasında eklenmiş satırlar.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Uygulanan renk</guilabel
+></term>
+<listitem
+><para
+>Yukarıdaki durumlardan herhangi birinde, ayrımın kaynak ile hedef arasında uygulanmış olduğu satırlar.</para
+></listitem>
+</varlistentry>
+</variablelist>
+<variablelist>
+<title
+>Fare Tekerleği</title>
+<varlistentry>
+<term
+><guilabel
+>Satır sayısı</guilabel
+></term>
+<listitem
+><para
+>Fare tekerleğini ileri veya geri döndürürken ayrımların kaç satır kaydırılacağı.</para
+></listitem>
+</varlistentry>
+</variablelist>
+<variablelist>
+<title
+>Sekmeleri Boşluğa Çevir</title>
+<varlistentry>
+<term
+><guilabel
+>Bir sekme karakterinin dönüştürüleceği boşluk sayısı</guilabel
+></term>
+<listitem
+><para
+>Her sekme karakterini n boşluk karakterine dönüştürür.</para
+></listitem>
+</varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="fonts">
+<title
+>Yazı Tipleri</title>
+<screenshot>
+<screeninfo
+>&kompare; Yazı Tipi Ayarları</screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="settings-view2.png" format="PNG"/>
+      </imageobject>
+        <textobject>
+        <phrase
+>&kompare; Yazı Tipi Ayarları</phrase>
+      </textobject>
+    </mediaobject>
+</screenshot>
+<para
+>Ayrımlar görüntülenirken kullanılacak yazı tipi ailesini ve boyutunu seçin.</para>
+</sect2>
+</sect1>
+
+<sect1 id="diff-settings">
+<title
+>Diff Ayarları</title>
+<para
+><guilabel
+>Tercihler</guilabel
+> iletişim kutusundaki <guimenu
+>Diff</guimenu
+> sayfası; <guilabel
+>Diff</guilabel
+>, <guilabel
+>Biçim</guilabel
+>, <guilabel
+>Seçenekler</guilabel
+> ve <guilabel
+>Dışla</guilabel
+> sekmeli formlarını görüntüler. Bu formlar, Diff programının davranış özelliklerini yapılandırmak için kullanılabilir.</para>
+
+<sect2 id="diff">
+<title
+>Diff</title>
+<screenshot>
+<screeninfo
+>&kompare; Diff Ayarları</screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="settings-diff1.png" format="PNG"/>
+      </imageobject>
+        <textobject>
+        <phrase
+>&kompare; Diff Ayarları</phrase>
+      </textobject>
+    </mediaobject>
+</screenshot>
+<para
+>Diff programını çalıştırmak için kullanılan komut (varsayılan <application
+>diff</application
+>).</para>
+</sect2>
+
+<sect2 id="diff-format">
+<title
+>Biçim</title>
+<screenshot>
+<screeninfo
+>&kompare; Biçim Ayarları</screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="settings-diff2.png" format="PNG"/>
+      </imageobject>
+        <textobject>
+        <phrase
+>&kompare; Biçim Ayarları</phrase>
+      </textobject>
+    </mediaobject>
+</screenshot>
+<para
+><guilabel
+>Çıktı Biçimi</guilabel
+> seçeneklerini ve <guilabel
+>Bağlam Satırları</guilabel
+> sayısını ayarlayın.</para>
+<variablelist>
+<title
+>Çıktı Biçimi</title>
+<varlistentry>
+<term
+><guilabel
+>Bağlam</guilabel
+></term>
+<listitem>
+<para
+>Bağlam çıktı biçimi, farklı satırların çevresine birkaç bağlam satırı ekler.</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><guilabel
+>Normal</guilabel
+></term>
+<listitem>
+<para
+>Olağan çıktı biçimi, farklı satırları çevrelerinde hiç bağlam satırı olmadan görüntüler. </para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><guilabel
+>Birleştirilmiş</guilabel
+></term>
+<listitem>
+<para
+>Birleştirilmiş çıktı biçimi, bağlam biçiminin bir çeşididir. Gereksiz bağlam satırlarını atladığından çıktısı bağlam biçimininkinden daha derli topludur ve bu nedenle ondan daha iyi sayılır.</para>
+</listitem>
+</varlistentry>
+
+</variablelist>
+<variablelist>
+<title
+>Bağlam Satırları</title>
+<varlistentry>
+<term
+><guilabel
+>Bağlam satır sayısı</guilabel
+></term>
+<listitem>
+<para
+>Bağlam veya birleştirilmiş çıktı biçimiyle diff yaparken eklenen bağlam satırlarının sayısını denetlemek için bu parametreyi kullanın.</para>
+</listitem>
+</varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="options">
+<title
+>Seçenekler</title>
+<screenshot>
+<screeninfo
+>&kompare; Seçenek Ayarları</screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="settings-diff3.png" format="PNG"/>
+      </imageobject>
+        <textobject>
+        <phrase
+>&kompare; Seçenek Ayarları</phrase>
+      </textobject>
+    </mediaobject>
+</screenshot>
+<para
+><guilabel
+>Seçenekler</guilabel
+> sekmesi formu, diff programının desteklediği seçeneklerin yapılandırılmasını sağlar.</para>
+<variablelist>
+<title
+>Genel</title>
+<varlistentry>
+<term
+><guilabel
+>Yeni dosyaları boş olarak değerlendir</guilabel
+></term>
+<listitem
+><para
+>Bu seçenek etkinken diff, yalnızca dizinlerden birinde bulunan bir dosyayı diğer dizinde boş sayar. Yani dosya boş bir dosyayla karşılaştırılır ve bu nedenle büyük tek bir ekleme veya silme olarak görünür.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Ufak değişiklikleri ara</guilabel
+></term>
+<listitem
+><para
+>İşaretlendiğinde diff’i büyük/küçük harf, noktalama, boşluk &etc; değişikliklerini görüntülemeye zorlar.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Büyük dosyalar için eniyile</guilabel
+></term>
+<listitem
+><para
+>İşaretlendiğinde diff’i dosyaları yüksek hızla işlemeye geçirir.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>BÜYÜK/küçük harf değişikliklerini yok say</guilabel
+></term>
+<listitem
+><para
+>Bu seçenek işaretlendiğinde küçük ve büyük harf değişiklikleri göz ardı edilir.</para
+></listitem>
+</varlistentry>
+</variablelist>
+<variablelist>
+<varlistentry>
+<term
+><guilabel
+>Düzenli ifadeyi yok say</guilabel
+></term>
+<listitem
+><para
+>Bir düzenli ifadeyle eşleşen satırları yok sayar.</para
+></listitem>
+</varlistentry>
+</variablelist>
+<variablelist>
+<title
+>Boşluk</title>
+<varlistentry>
+<term
+><guilabel
+>Çıktıda sekmeleri boşluğa çevir</guilabel
+></term>
+<listitem
+><para
+>İşaretlendiğinde diff çıktıları, sekme karakterlerini <guilabel
+>Tercihler</guilabel
+> iletişim kutusunun <guimenu
+>Görünüm</guimenu
+> menüsündeki <guilabel
+>Sekmeleri Boşluğa Çevir</guilabel
+> seçeneğinde tanımlanan sayıda boşluğa dönüştürür.</para>
+</listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Eklenen veya kaldırılan boş satırları yok say</guilabel
+></term>
+<listitem
+><para
+>bu seçenek işaretlendiğinde kaynak ile hedef arasında farklı olan sıfır uzunluktaki satırlar yok sayılır.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Boşluk değişikliklerini yok say</guilabel
+></term>
+<listitem
+><para
+>Satırlardan önceki, sonraki ve satırlar arasındaki boşluklar farklı düzenleyicilere bağlı olarak değişebilir. Bu seçenek işaretlendiğinde bu tür değişiklikler yok sayılır.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Bütün boşlukları yok say</guilabel
+></term>
+<listitem
+><para
+>işaretlendiğinde boşluk ayrımları tümüyle yok sayılır.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Sekme genişlemesinden dolayı oluşan değişiklikleri yok say</guilabel
+></term>
+<listitem
+><para
+>işaretlendiğinde sekme karakterlerinden kaynaklanan boşluklar yok sayılır.</para
+></listitem>
+</varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="exclude">
+<title
+>Dışla</title>
+<para
+><guilabel
+>Dışla</guilabel
+> formu, diff programının sağladığı süzgeç seçeneklerinin kullanılmasını sağlar.</para>
+<screenshot>
+<screeninfo
+>&kompare; Dışlama Ayarları</screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="settings-diff4.png" format="PNG"/>
+      </imageobject>
+        <textobject>
+        <phrase
+>&kompare; Dışlama Ayarları</phrase>
+      </textobject>
+    </mediaobject>
+</screenshot>
+<variablelist>
+<title
+>Dışlanacak Dosya Dizgisi</title>
+<varlistentry>
+<term
+><guilabel
+>Dışlanacak Dosya Dizgisi</guilabel
+></term>
+<listitem
+><para
+>Dosyaları joker karakter süzgecine göre dışlar</para
+></listitem>
+</varlistentry>
+</variablelist>
+<variablelist>
+<title
+>Dışlanacak Dosya Adları</title>
+<varlistentry>
+<term
+><guilabel
+>Dışlanacak Dosya Adları</guilabel
+></term>
+<listitem
+><para
+>Süzgeci, dışarıdan yönetilen bir dosyanın içeriğine göre tanımlar.</para
+></listitem>
+</varlistentry>
+</variablelist>
+</sect2>
+</sect1>
+
+</chapter>
+
+<chapter id="command-reference">
+<title
+>Komut Başvurusu</title>
+
+<sect1 id="menu-items">
+
+<title
+>Menü Ögeleri</title>
+<sect2 id="file-menu">
+<title
+>Dosya Menüsü</title>
+<variablelist>
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>O</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Dosya</guimenu
+><guimenuitem
+>Diff Aç…</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+><guilabel
+>Aç</guilabel
+> iletişim kutusunu görüntüler.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>C</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Dosya</guimenu
+><guimenuitem
+>Dosyaları Karşılaştır…</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+><guilabel
+>Dosyaları veya Klasörleri Karşılaştır</guilabel
+> iletişim kutusunu görüntüler.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>B</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Dosya</guimenu
+><guimenuitem
+>URL’yi Diff ile Harmanla…</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+><guilabel
+>Dosyayı/Klasörü diff Çıktısı ile Harmanla</guilabel
+> iletişim kutusunu görüntüler.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>S</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Dosya</guimenu
+><guimenuitem
+>Kaydet</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>Uygulanan ayrımları geçerli kaynak ve/veya hedef dosyaya yazar.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Tümünü Kaydet</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>Uygulanan ayrımları tüm kaynak ve/veya hedef dosyalara yazar.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Diff’i Kaydet…</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>Diff biçimini ve seçeneklerini tanımlamak için <guilabel
+>Diff Seçenekleri</guilabel
+> iletişim kutusunu görüntüler.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+><keycap
+>F5</keycap
+></shortcut
+> <guimenu
+>Dosya</guimenu
+><guimenuitem
+>Diff’i Yenile</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>Özgün yolların ayrımını günceller. Bazı değişiklikleri uygulayıp kaydettiyseniz ve geriye ne kaldığını görmek istiyorsanız yararlıdır.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Kaynak ile Hedefi Değiş Tokuş Et</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>Kaynağı ve hedefi değiştirir.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>İstatistikleri Göster</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+><guilabel
+>İstatistikleri Görüntüle</guilabel
+> iletişim kutusunu görüntüler.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>Q</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Dosya</guimenu
+><guimenuitem
+>Çık</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>&kompare; uygulamasından çıkar.</para
+></listitem>
+</varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="difference-menu">
+<title
+>Ayrım Menüsü</title>
+<variablelist>
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>U</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Tümünü Geri Al</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>Kaynak ile hedef arasında önceden uygulanan tüm ayrımları geri alır.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+>&Backspace;</shortcut
+> <guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Ayrımı Geri Al</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>Önceden uygulanan seçili bir ayrımı geri alır.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+><keycap
+>Boşluk</keycap
+></shortcut
+> <guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Ayrımı Uygula</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>Seçili bir ayrımı uygular.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>A</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Tümünü Uygula</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>Kaynak ile hedef arasındaki tüm ayrımları uygular.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>Sayfa Yukarı</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Önceki Dosya</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>Ayrım listesindeki önceki ayrımı görünüm bölmesinde geçerli dosya yapar.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>Sayfa Aşağı</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Sonraki Dosya</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>Ayrım listesindeki sonraki ayrımı görünüm bölmesinde geçerli dosya yapar.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>Yukarı</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Önceki Ayrım</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>O anda seçili ayrımın üstündeki ayrımı seçer.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>Aşağı</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Ayrım</guimenu
+><guimenuitem
+>Sonraki Ayrım</guimenuitem
+></menuchoice
+></term>
+<listitem
+><para
+>O anda seçili ayrımın altındaki ayrımı seçer.</para
+></listitem>
+</varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="settingshelpmenu">
+
+<title
+>Ayarlar ve Yardım Menüsü</title>
+<para
+>&kompare;, ortak &kde; <guimenu
+>Ayarlar</guimenu
+> ve <guimenu
+>Yardım</guimenu
+> menüsü ögelerini içerir; daha çok bilgi için &kde; Temelleri belgesinin <ulink url="help:/fundamentals/menus.html#menus-settings"
+>Ayarlar Menüsü</ulink
+> ve <ulink url="help:/fundamentals/menus.html#menus-help"
+>Yardım Menüsü</ulink
+> ile ilgili bölümlerini okuyun. </para>
+</sect2>
+</sect1>
+
+<sect1 id="commandline-options">
+<title
+>Komut Satırı Seçenekleri</title>
+
+<variablelist>
+<varlistentry>
+<term
+>-c</term>
+<listitem
+><para
+>Bu, URL1’i URL2 ile karşılaştırır.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><userinput
+><command
+>kompare</command
+> <option
+>-o</option
+></userinput
+></term>
+<listitem
+><para
+>Bu, URL1’i açar ve onun diff çıktısı olmasını bekler. URL1 bir “-” de olabilir; bu durumda standart girdiden okur. Örneğin <userinput
+><command
+>cvs diff | kompare -o -</command
+></userinput
+> için kullanılabilir. Kompare, özgün dosyaları bulup bulamadığını denetler, ardından özgün dosyaları diff çıktısıyla harmanlayıp görüntüleyicide gösterir. <option
+>-n</option
+> denetimi devre dışı bırakır.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><userinput
+><command
+>kompare</command
+> <option
+>-b</option
+></userinput
+></term>
+<listitem
+><para
+>Bu, URL2’yi URL1’e harmanlar; URL2’nin diff çıktısı, URL1’in ise diff çıktısının harmanlanması gereken dosya veya klasör olması beklenir.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><userinput
+><command
+>kompare</command
+> <option
+>-n</option
+></userinput
+></term>
+<listitem
+><para
+><option
+>-o</option
+> seçeneğiyle URL olarak “-” kullanıldığında özgün dosyaları kendiliğinden bulma denetimini devre dışı bırakır.</para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><userinput
+><command
+>kompare</command
+> <option
+>-e</option
+> <replaceable
+>kodlama</replaceable
+></userinput
+></term>
+<listitem
+><para
+>Komut satırından çağırırken kodlamayı belirtmek için bunu kullanın. Belirtilmezse varsayılan olarak yerel kodlama kullanılır.</para
+></listitem>
+</varlistentry>
+
+</variablelist>
+
+</sect1
+></chapter>
+
+<chapter id="credits">
+
+<title
+>Emeği Geçenler ve Lisans</title>
+
+<para
+>&kompare; </para>
+<para
+>Program telif hakkı 2001-2004, &John.Firebaugh; &John.Firebaugh.mail; ve Otto Bruggeman <email
+>otto.bruggeman@home.nl</email
+> </para>
+
+<para
+>Belgelendirme telif hakkı &copy; 2007 Sean Wheller <email
+>sean@inwords.co.za</email
+> </para>
+
+<para
+>Çeviri: Emir SARI <email
+>emir_sari@icloud.com</email
+></para
+> &underFDL; &underGPL; </chapter>
+
+&documentation.index; 
+</book>
+
+<!--
+Local Variables:
+mode: sgml
+sgml-minimize-attributes:nil
+sgml-general-insert-case:lower
+sgml-indent-step:0
+sgml-indent-data:nil
+End:
+
+// vim:ts=2:sw=2:tw=78:noet
+-->
